@@ -1,31 +1,62 @@
-# Arman's Gaming Studio — website starter
+# Arman's Gaming Studio
 
-A responsive, single-page gaming studio website built with semantic HTML, CSS and vanilla JavaScript. No build tools or framework are required.
+A responsive, single-page gaming studio website built with semantic HTML, CSS, and vanilla JavaScript. It is a plain static website: no Node.js packages, framework, or build step is required.
 
-## Preview locally
+## Netlify deployment
 
-1. Extract the ZIP file.
-2. Open `index.html` in a modern browser, or serve the folder using any static web server.
-3. The site is designed for mobile, tablet and desktop layouts.
+This repository is prepared for Git-based deployment on Netlify.
 
-## Before publishing
+1. In Netlify, choose **Add new project → Import an existing project** and connect the GitHub repository `Arman-352/armans-gaming-studio`.
+2. Choose the production branch: `main`.
+3. Use these build settings (also defined in `netlify.toml`):
+   - Base directory: leave empty (repository root)
+   - Build command: leave empty
+   - Publish directory: `.`
+   - Functions directory: leave at the default; this site has no functions
+   - Environment variables: none required
+4. Deploy the site. Every new push to `main` will trigger a new production deploy.
 
-1. Replace every `https://arman-352.github.io/armans-gaming-studio/` placeholder in `index.html`, `robots.txt` and `sitemap.xml` with your real domain (including the correct trailing slash).
-2. Replace the three project-category placeholders with confirmed game names, original screenshots, accurate descriptions and real development statuses. The current cards are visual placeholders, not claims of released games.
-3. Connect the contact form in `assets/js/main.js` to Formspree, Netlify Forms or a backend. It currently performs browser validation only and does not send messages.
-4. Add real social profile URLs and links when they exist. No social destinations have been invented in this starter.
-5. Replace or update `assets/images/social-preview.png` if you change the branding. It is used by Open Graph and Twitter link previews.
-6. Submit `https://arman-352.github.io/armans-gaming-studio/sitemap.xml` in Google Search Console after the site is live.
+## Netlify contact form
 
-## SEO included
+The contact form uses Netlify Forms markup, so it does not need a third-party form service or custom backend.
 
-- Semantic page structure and one descriptive H1
-- Unique title and meta description
-- Canonical URL placeholder
-- Robots directives and XML sitemap
-- Open Graph and Twitter social-preview metadata
-- Organization JSON-LD structured data
-- Responsive layout, accessible navigation and form labels
-- Lightweight vanilla JavaScript; no framework or large JS dependency
+1. After connecting the site, open the **Forms** area in the Netlify site dashboard.
+2. Enable **form detection**.
+3. Trigger a new deploy (a push to `main` is sufficient).
+4. After the deploy has been scanned, check the **Forms** area for the `contact` form. Submissions are stored there.
+5. Configure an email notification in Netlify if you want new submissions forwarded to an inbox.
 
-SEO readiness does not guarantee rankings. Search performance will also depend on a real domain, unique game pages/content, image alt text, page speed, backlinks, indexing and ongoing Search Console improvements.
+The form redirects successful submissions to `/success.html`. It includes a hidden honeypot field for basic spam filtering.
+
+## Project structure
+
+- `index.html` — website homepage
+- `assets/css/styles.css` — responsive styling
+- `assets/js/main.js` — mobile navigation, project filters, and current-section navigation
+- `assets/images/` — brand mark, favicon, and social-preview artwork
+- `netlify.toml` — Netlify build/publish configuration
+- `_headers` — baseline security response headers
+- `success.html` — successful contact-form submission page
+- `404.html` — not-found page
+
+## SEO setup after the first Netlify deploy
+
+The final Netlify subdomain or custom domain is not known yet. For that reason, no incorrect GitHub Pages canonical URL, Open Graph URL, or sitemap URL is hard-coded.
+
+Once Netlify gives the site its final public URL (or a custom domain is connected), update these absolute URLs in `index.html`:
+- canonical URL
+- Open Graph URL and social preview image URL
+- Twitter social preview image URL
+- Organization structured-data URL and logo URL
+
+Then add a matching `sitemap.xml` and a Sitemap line to `robots.txt`, and submit the sitemap in Google Search Console. Do not submit a sitemap while it still points to an old or placeholder domain.
+
+## Local preview
+
+Open `index.html` in a modern browser, or serve the repository root with any static web server.
+
+## Important content note
+
+The three project cards are clearly labeled as placeholder project categories. Replace them with confirmed game titles, original screenshots, accurate descriptions, and current development status before promoting them as released games.
+
+SEO metadata and clean markup help search engines understand the site, but they do not guarantee rankings. Search visibility also depends on useful original content, performance, indexing, backlinks, and ongoing Search Console improvements.
