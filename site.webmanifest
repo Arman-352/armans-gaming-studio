@@ -1,9 +1,17 @@
 {
-  "name":"Arman's Gaming Studio",
-  "short_name":"Arman's Studio",
-  "start_url":"/armans-gaming-studio/",
-  "display":"standalone",
-  "background_color":"#090b13",
-  "theme_color":"#090b13",
-  "icons":[{"src":"assets/images/favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "name": "Arman's Gaming Studio",
+  "short_name": "Arman's Studio",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090b13",
+  "theme_color": "#090b13",
+  "icons": [
+    {
+      "src": "assets/images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
