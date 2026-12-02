@@ -1,62 +1,47 @@
 # Arman's Gaming Studio
 
-A responsive, single-page gaming studio website built with semantic HTML, CSS, and vanilla JavaScript. It is a plain static website: no Node.js packages, framework, or build step is required.
+A responsive, static gaming-studio website built with semantic HTML, CSS and vanilla JavaScript.
 
 ## Netlify deployment
 
-This repository is prepared for Git-based deployment on Netlify.
+This repository is configured for automatic deployment on Netlify.
 
-1. In Netlify, choose **Add new project → Import an existing project** and connect the GitHub repository `Arman-352/armans-gaming-studio`.
-2. Choose the production branch: `main`.
-3. Use these build settings (also defined in `netlify.toml`):
-   - Base directory: leave empty (repository root)
-   - Build command: leave empty
-   - Publish directory: `.`
-   - Functions directory: leave at the default; this site has no functions
-   - Environment variables: none required
-4. Deploy the site. Every new push to `main` will trigger a new production deploy.
+- Repository: \`Arman-352/armans-gaming-studio\`
+- Production branch: \`main\`
+- Base directory: repository root (leave empty)
+- Build command: leave empty
+- Publish directory: \`.\`
+- Functions directory: none
+- Environment variables: none required
+
+The \`netlify.toml\` file includes the publish directory. New commits pushed to \`main\` trigger a deploy.
 
 ## Netlify contact form
 
-The contact form uses Netlify Forms markup, so it does not need a third-party form service or custom backend.
+The homepage contact form uses Netlify Forms markup and posts to \`/success.html\`.
 
-1. After connecting the site, open the **Forms** area in the Netlify site dashboard.
-2. Enable **form detection**.
-3. Trigger a new deploy (a push to `main` is sufficient).
-4. After the deploy has been scanned, check the **Forms** area for the `contact` form. Submissions are stored there.
-5. Configure an email notification in Netlify if you want new submissions forwarded to an inbox.
+After connecting the repository:
+1. Open the site dashboard in Netlify.
+2. Go to Forms and enable form detection.
+3. Trigger a fresh deploy if needed.
+4. Confirm that the \`contact\` form appears in the Forms area.
+5. Configure an email notification in Netlify if submissions should also arrive in an inbox.
 
-The form redirects successful submissions to `/success.html`. It includes a hidden honeypot field for basic spam filtering.
+## Files
 
-## Project structure
+- \`index.html\` — homepage and page metadata
+- \`assets/css/styles.css\` — desktop, tablet and mobile layouts
+- \`assets/js/main.js\` — mobile navigation and active section state
+- \`assets/images/brand-mark.svg\` — studio brand mark
+- \`assets/images/favicon.svg\` — browser icon
+- \`assets/images/social-preview.svg\` — social sharing preview
+- \`netlify.toml\` — Netlify configuration
+- \`_headers\` — baseline security headers
+- \`robots.txt\` and \`sitemap.xml\` — crawl guidance
+- \`success.html\` and \`404.html\` — system pages
 
-- `index.html` — website homepage
-- `assets/css/styles.css` — responsive styling
-- `assets/js/main.js` — mobile navigation, project filters, and current-section navigation
-- `assets/images/` — brand mark, favicon, and social-preview artwork
-- `netlify.toml` — Netlify build/publish configuration
-- `_headers` — baseline security response headers
-- `success.html` — successful contact-form submission page
-- `404.html` — not-found page
+## Content notes
 
-## SEO setup after the first Netlify deploy
+The projects section currently presents Hill Hunters and Velocity Racing as works in progress. Update their descriptions and project status as development changes. The artwork is original SVG illustration embedded in the site, so it does not depend on third-party image services.
 
-The final Netlify subdomain or custom domain is not known yet. For that reason, no incorrect GitHub Pages canonical URL, Open Graph URL, or sitemap URL is hard-coded.
-
-Once Netlify gives the site its final public URL (or a custom domain is connected), update these absolute URLs in `index.html`:
-- canonical URL
-- Open Graph URL and social preview image URL
-- Twitter social preview image URL
-- Organization structured-data URL and logo URL
-
-Then add a matching `sitemap.xml` and a Sitemap line to `robots.txt`, and submit the sitemap in Google Search Console. Do not submit a sitemap while it still points to an old or placeholder domain.
-
-## Local preview
-
-Open `index.html` in a modern browser, or serve the repository root with any static web server.
-
-## Important content note
-
-The three project cards are clearly labeled as placeholder project categories. Replace them with confirmed game titles, original screenshots, accurate descriptions, and current development status before promoting them as released games.
-
-SEO metadata and clean markup help search engines understand the site, but they do not guarantee rankings. Search visibility also depends on useful original content, performance, indexing, backlinks, and ongoing Search Console improvements.
+SEO metadata helps search engines understand the website but does not guarantee rankings. Keep project information accurate and add real screenshots, updates and dedicated game pages as projects mature.
