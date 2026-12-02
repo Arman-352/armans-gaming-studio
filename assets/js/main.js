@@ -4,53 +4,45 @@ const menuToggle = document.querySelector('.menu-toggle');
 const primaryNav = document.querySelector('#primary-nav');
 
 if (menuToggle && primaryNav) {
+  const closeMenu = () => {
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation');
+    primaryNav.classList.remove('is-open');
+  };
+
   menuToggle.addEventListener('click', () => {
-    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', String(!isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-    primaryNav.classList.toggle('is-open', !isOpen);
+    const opening = menuToggle.getAttribute('aria-expanded') !== 'true';
+    menuToggle.setAttribute('aria-expanded', String(opening));
+    menuToggle.setAttribute('aria-label', opening ? 'Close navigation' : 'Open navigation');
+    primaryNav.classList.toggle('is-open', opening);
   });
 
   primaryNav.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Open navigation');
-      primaryNav.classList.remove('is-open');
-    });
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+
+  document.addEventListener('click', (event) => {
+    if (menuToggle.getAttribute('aria-expanded') !== 'true') return;
+    if (!primaryNav.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
   });
 }
-
-const filterButtons = document.querySelectorAll('.filter-button');
-const projectCards = document.querySelectorAll('.project-card');
-
-filterButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    filterButtons.forEach((item) => {
-      const selected = item === button;
-      item.classList.toggle('is-selected', selected);
-      item.setAttribute('aria-pressed', String(selected));
-    });
-    projectCards.forEach((card) => {
-      card.hidden = filter !== 'all' && card.dataset.category !== filter;
-    });
-  });
-});
 
 const yearElement = document.querySelector('#current-year');
 if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
-// Mark the current section in the desktop navigation.
 const observedSections = document.querySelectorAll('main section[id]');
 if ('IntersectionObserver' in window && observedSections.length) {
   const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       document.querySelectorAll('.nav-link').forEach((link) => {
-        const active = link.getAttribute('href') === `#${entry.target.id}`;
-        link.classList.toggle('active', active);
+        link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
       });
     });
-  }, { rootMargin: '-35% 0px -55% 0px' });
+  }, { rootMargin: '-38% 0px -55% 0px' });
   observedSections.forEach((section) => sectionObserver.observe(section));
 }
