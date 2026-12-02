@@ -40,17 +40,6 @@ filterButtons.forEach((button) => {
 const yearElement = document.querySelector('#current-year');
 if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
-const contactForm = document.querySelector('#contact-form');
-const formNote = document.querySelector('#form-note');
-if (contactForm && formNote) {
-  contactForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (!contactForm.reportValidity()) return;
-    formNote.textContent = 'Your details passed the form check. This preview is not connected to email yet—connect Formspree, Netlify Forms or your own backend to receive messages.';
-    formNote.classList.add('form-note-highlight');
-  });
-}
-
 // Mark the current section in the desktop navigation.
 const observedSections = document.querySelectorAll('main section[id]');
 if ('IntersectionObserver' in window && observedSections.length) {
