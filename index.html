@@ -9,34 +9,25 @@
   <meta name="description" content="Explore Arman's Gaming Studio, an independent game development brand creating original worlds, memorable gameplay and ambitious interactive experiences.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Arman's Gaming Studio">
-  <link rel="canonical" href="https://arman-352.github.io/armans-gaming-studio/">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/css/styles.css" as="style">
   <link rel="stylesheet" href="assets/css/styles.css">
 
-  <!-- Replace the placeholder domain and social preview before publishing. -->
+  <!-- Add canonical and absolute social-preview URLs after Netlify assigns the final site domain. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Arman's Gaming Studio">
   <meta property="og:title" content="Arman's Gaming Studio | Original Game Development">
   <meta property="og:description" content="Original worlds. Memorable gameplay. Built with imagination.">
-  <meta property="og:url" content="https://arman-352.github.io/armans-gaming-studio/">
-  <meta property="og:image" content="https://arman-352.github.io/armans-gaming-studio/assets/images/social-preview.svg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Arman's Gaming Studio — original game development">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Arman's Gaming Studio | Original Game Development">
   <meta name="twitter:description" content="Original worlds. Memorable gameplay. Built with imagination.">
-  <meta name="twitter:image" content="https://arman-352.github.io/armans-gaming-studio/assets/images/social-preview.svg">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Arman's Gaming Studio",
-    "url": "https://arman-352.github.io/armans-gaming-studio/",
-    "logo": "https://arman-352.github.io/armans-gaming-studio/assets/images/brand-mark.svg",
     "description": "An independent game development brand focused on original worlds and memorable gameplay."
   }
   </script>
@@ -201,7 +192,9 @@
           <p>Got a question, a collaboration idea or just want to talk games? Start a conversation with the studio.</p>
           <div class="contact-stamp"><span>PRESS</span><strong>START</strong><span>↗</span></div>
         </div>
-        <form class="contact-form" id="contact-form">
+        <form class="contact-form" id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/success.html">
+          <input type="hidden" name="form-name" value="contact">
+          <p hidden><label>Leave this field empty: <input name="bot-field"></label></p>
           <div class="form-heading"><span>01 — SAY HELLO</span><span class="form-required">* REQUIRED</span></div>
           <label for="name">Your name <span>*</span></label>
           <input id="name" name="name" type="text" autocomplete="name" placeholder="Enter your name" required>
@@ -217,7 +210,7 @@
           <label for="message">Your message <span>*</span></label>
           <textarea id="message" name="message" rows="4" placeholder="Tell us what's on your mind..." required></textarea>
           <button class="button button-primary form-submit" type="submit">Prepare message <span aria-hidden="true">↗</span></button>
-          <p class="form-note" id="form-note" role="status" aria-live="polite">Contact form preview — connect an email service before publishing to receive messages.</p>
+          <p class="form-note" id="form-note" role="status" aria-live="polite">Your message is submitted securely through Netlify Forms. Please do not include passwords or sensitive information.</p>
         </form>
       </div>
     </section>
