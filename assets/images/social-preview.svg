@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#61e6ee"/><stop offset=".55" stop-color="#5277ff"/><stop offset="1" stop-color="#a875ff"/></linearGradient><radialGradient id="r"><stop stop-color="#5277ff" stop-opacity=".42"/><stop offset="1" stop-color="#090b13" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="630" fill="#090b13"/><circle cx="870" cy="300" r="390" fill="url(#r)"/><path d="M0 510 1200 190M0 570 1200 250" stroke="#61e6ee" stroke-opacity=".12"/><path d="M95 110h1010v410H95z" fill="none" stroke="url(#g)" stroke-opacity=".35"/><text x="145" y="275" fill="#f4f6ff" font-family="Arial,sans-serif" font-size="88" font-weight="900">ARMAN'S</text><text x="145" y="380" fill="url(#g)" font-family="Arial,sans-serif" font-size="90" font-weight="900">GAMING STUDIO</text><text x="150" y="450" fill="#aab6ce" font-family="Arial,sans-serif" font-size="26" letter-spacing="7">ORIGINAL WORLDS. MEMORABLE GAMEPLAY.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17271b"/><stop offset="1" stop-color="#080d09"/></linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#c1f17b"/><stop offset="1" stop-color="#8eae61"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#c1f17b" stop-opacity=".2"/><stop offset="1" stop-color="#c1f17b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1000" cy="300" r="380" fill="url(#glow)"/>
+  <g stroke="#c1f17b" stroke-opacity=".12"><path d="M0 80h1200M0 160h1200M0 240h1200M0 320h1200M0 400h1200M0 480h1200M0 560h1200"/><path d="M80 0v630M160 0v630M240 0v630M320 0v630M400 0v630M480 0v630M560 0v630M640 0v630M720 0v630M800 0v630M880 0v630M960 0v630M1040 0v630M1120 0v630"/></g>
+  <rect x="80" y="75" width="1040" height="480" fill="none" stroke="url(#lime)" stroke-opacity=".45" stroke-width="2"/>
+  <text x="125" y="195" fill="#aab9a0" font-family="Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="7">INDEPENDENT GAME DEVELOPMENT</text>
+  <text x="120" y="330" fill="#f1f5e9" font-family="Arial,sans-serif" font-size="94" font-weight="900" letter-spacing="-5">ARMAN'S</text>
+  <text x="120" y="425" fill="url(#lime)" font-family="Arial,sans-serif" font-size="77" font-weight="900" letter-spacing="-4">GAMING STUDIO</text>
+  <text x="125" y="490" fill="#b1bdab" font-family="Arial,sans-serif" font-size="24" letter-spacing="5">WORLDS BUILT TO PLAY.</text>
+</svg>
