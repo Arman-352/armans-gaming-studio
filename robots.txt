@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://arman-352.github.io/armans-gaming-studio/sitemap.xml
