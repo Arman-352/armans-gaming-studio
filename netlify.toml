@@ -1,5 +1,7 @@
 [build]
   publish = "."
 
-# This is a plain HTML/CSS/JavaScript site.
-# No build command, package installation, or functions are required.
+[functions]
+  directory = "netlify/functions"
+
+# Static HTML/CSS/JS site: no build command or npm install required.
