@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d0b">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Studio | Arman's Gaming Studio</title>
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" defer></script>
+  <script src="/assets/js/admin.js" defer></script>
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-rail">
+      <a class="admin-brand" href="/" aria-label="Back to public website">
+        <img src="/assets/images/brand-mark.svg" alt="" width="42" height="42">
+        <span><b>ARMAN'S</b><small>GAMING STUDIO</small></span>
+      </a>
+      <div class="rail-label">WORKSPACE</div>
+      <a class="rail-link is-active" href="#overview"><span>▦</span> Overview</a>
+      <a class="rail-link" href="#projects"><span>◇</span> Projects</a>
+      <a class="rail-link" href="#editor"><span>＋</span> Add a project</a>
+      <div class="rail-bottom">
+        <a href="/" class="rail-public">↗ View public website</a>
+        <p>PRIVATE STUDIO ACCESS</p>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-top-title"><span class="online-dot"></span><span>STUDIO CONTROL ROOM</span></div>
+        <div class="top-actions">
+          <a href="/" target="_blank" rel="noopener noreferrer">View site ↗</a>
+          <button id="logout-button" class="logout-button" type="button" hidden>Sign out</button>
+        </div>
+      </header>
+
+      <section id="login-panel" class="login-wrap">
+        <div class="login-card">
+          <div class="login-symbol">A<span>G</span>S</div>
+          <p class="login-kicker">PRIVATE ADMIN ACCESS</p>
+          <h1>Welcome<br>back<span>.</span></h1>
+          <p class="login-copy">Enter your studio email. Supabase will send a one-time verification code before the admin workspace opens.</p>
+          <form id="email-form" class="login-form">
+            <label for="admin-email">Admin email address</label>
+            <input id="admin-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <button id="send-code-button" class="admin-primary" type="submit">Send secure code <span>↗</span></button>
+          </form>
+          <form id="otp-form" class="login-form otp-form" hidden>
+            <label for="admin-otp">Six-digit verification code</label>
+            <input id="admin-otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required>
+            <button id="verify-code-button" class="admin-primary" type="submit">Verify & open admin <span>↗</span></button>
+            <button id="change-email-button" class="text-button" type="button">Use a different email</button>
+          </form>
+          <p id="login-message" class="notice" role="status" aria-live="polite"></p>
+          <div class="login-security"><span>◇</span> Only pre-authorized studio admins can enter.</div>
+        </div>
+        <p class="login-footer">ARMAN'S GAMING STUDIO <span>•</span> PRIVATE CONSOLE</p>
+      </section>
+
+      <section id="dashboard-panel" class="dashboard" hidden>
+        <div class="dashboard-heading" id="overview">
+          <div><p class="admin-kicker">OVERVIEW / CONTENT MANAGEMENT</p><h1>Studio dashboard<span>.</span></h1><p>Manage the games visitors see on your public website.</p></div>
+          <button id="new-project-top" class="admin-primary small-button" type="button">＋ New project</button>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card"><span>TOTAL PROJECTS</span><strong id="stat-total">0</strong><small>In your project library</small></article>
+          <article class="stat-card"><span>PUBLISHED</span><strong id="stat-published">0</strong><small>Visible on the website</small></article>
+          <article class="stat-card"><span>DRAFTS</span><strong id="stat-drafts">0</strong><small>Private until published</small></article>
+        </div>
+
+        <section class="manage-section" id="projects">
+          <div class="section-title"><div><p class="admin-kicker">CONTENT LIBRARY</p><h2>Your projects</h2></div><span id="project-count" class="count-pill">0 items</span></div>
+          <div id="projects-list" class="projects-list"><div class="loading-row">Loading project library…</div></div>
+        </section>
+
+        <section class="editor-section" id="editor">
+          <div class="section-title"><div><p class="admin-kicker">PROJECT DETAILS</p><h2 id="editor-title">Add a project</h2></div><span class="editor-tag">EDITOR</span></div>
+          <form id="project-form" class="project-form">
+            <input id="project-id" type="hidden">
+            <div class="form-grid">
+              <div class="field"><label for="game-title">Game title *</label><input id="game-title" maxlength="90" required placeholder="Example: Hill Hunters"></div>
+              <div class="field"><label for="game-slug">URL slug *</label><input id="game-slug" maxlength="100" required placeholder="hill-hunters"></div>
+              <div class="field field-wide"><label for="game-short">Short description</label><input id="game-short" maxlength="180" placeholder="A one-line introduction to the game"></div>
+              <div class="field"><label for="game-genre">Genre</label><input id="game-genre" maxlength="60" placeholder="Open-world adventure"></div>
+              <div class="field"><label for="game-status">Development status</label><select id="game-status"><option value="in_development">In development</option><option value="coming_soon">Coming soon</option><option value="released">Released</option></select></div>
+              <div class="field field-wide"><label for="game-description">Full description</label><textarea id="game-description" rows="5" maxlength="5000" placeholder="Describe the world, gameplay and what makes this game different."></textarea></div>
+              <div class="field field-wide"><label for="game-platforms">Platforms</label><input id="game-platforms" maxlength="180" placeholder="Android, Windows, Web"></div>
+              <div class="field field-wide"><label for="game-url">Official game / store URL</label><input id="game-url" type="url" placeholder="https://..."></div>
+              <div class="field field-wide"><label for="game-image">Cover image</label><input id="game-image" type="file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPG or WebP · max 8 MB. Uploads to your Supabase game-media bucket.</small><div id="image-preview" class="image-preview" hidden></div><label class="url-label" for="game-image-url">Or use an image URL</label><input id="game-image-url" type="url" placeholder="https://..."></div>
+              <div class="field"><label for="game-order">Display order</label><input id="game-order" type="number" min="0" max="9999" value="0"></div>
+              <div class="field checks-field"><label class="check-label"><input id="game-featured" type="checkbox"> Feature this project</label><label class="check-label"><input id="game-published" type="checkbox"> Publish on public website</label></div>
+            </div>
+            <div class="form-actions">
+              <button id="save-project-button" class="admin-primary" type="submit">Save project <span>↗</span></button>
+              <button id="cancel-edit-button" class="admin-secondary" type="button" hidden>Cancel edit</button>
+              <span id="form-message" class="form-message" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </section>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
