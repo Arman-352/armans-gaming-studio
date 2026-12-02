@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://armangamingstudio.netlify.app/sitemap.xml
